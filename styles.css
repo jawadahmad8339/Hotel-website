@@ -1,0 +1,444 @@
+/* Royalton Hotel – Rawalpindi | Enhanced Animations & Hover States */
+
+:root {
+  --ease-luxury: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-snappy: cubic-bezier(0.2, 0, 0, 1);
+}
+
+.material-symbols-outlined,
+.material-symbols-rounded,
+.material-symbols-sharp,
+.material-icons {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  line-height: 1 !important;
+  box-sizing: content-box;
+  overflow: hidden;
+  white-space: nowrap;
+  direction: ltr;
+  vertical-align: middle;
+}
+
+/* Scroll Progress Bar */
+#scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 3px;
+  width: 0%;
+  background: linear-gradient(90deg, #C6A15B 0%, #FFE2A8 50%, #C6A15B 100%);
+  z-index: 60;
+  transition: width 80ms linear;
+  pointer-events: none;
+}
+
+/* Sticky Header Scroll Enhancement */
+#site-header {
+  transition: background-color 300ms var(--ease-luxury),
+              box-shadow 300ms var(--ease-luxury),
+              border-color 300ms var(--ease-luxury);
+}
+
+#site-header.is-scrolled {
+  background-color: rgba(16, 36, 58, 0.94);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: 0 12px 30px -10px rgba(16, 36, 58, 0.45);
+}
+
+/* Animated Nav Link Underline + Hover Pill */
+.nav-link {
+  position: relative;
+  padding: 0.35rem 0.25rem;
+  transition: color 220ms var(--ease-snappy), transform 220ms var(--ease-snappy);
+}
+
+.nav-link::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -2px;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #C6A15B, transparent);
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform 280ms var(--ease-luxury);
+}
+
+.nav-link:hover,
+.nav-link.is-active {
+  color: #C6A15B;
+}
+
+.nav-link:hover::after,
+.nav-link.is-active::after {
+  transform: scaleX(1);
+}
+
+/* Hero Ken Burns Motion */
+@keyframes heroKenBurns {
+  0% {
+    transform: scale(1.0) translate3d(0, 0, 0);
+  }
+  50% {
+    transform: scale(1.07) translate3d(-0.8%, -0.5%, 0);
+  }
+  100% {
+    transform: scale(1.0) translate3d(0, 0, 0);
+  }
+}
+
+.hero-bg-animate {
+  animation: heroKenBurns 24s ease-in-out infinite;
+  will-change: transform;
+}
+
+/* Hero Staggered Entrance */
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.hero-stagger {
+  opacity: 0;
+  animation: fadeSlideUp 700ms var(--ease-luxury) forwards;
+}
+
+.hero-stagger-1 { animation-delay: 80ms; }
+.hero-stagger-2 { animation-delay: 180ms; }
+.hero-stagger-3 { animation-delay: 280ms; }
+.hero-stagger-4 { animation-delay: 380ms; }
+.hero-stagger-5 { animation-delay: 480ms; }
+
+/* Scroll Reveal Elements */
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 650ms var(--ease-luxury), transform 650ms var(--ease-luxury);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Shimmer / Gold Sheen Button */
+.btn-gold {
+  position: relative;
+  overflow: hidden;
+  transition: background-color 240ms var(--ease-snappy),
+              color 240ms var(--ease-snappy),
+              transform 240ms var(--ease-luxury),
+              box-shadow 240ms var(--ease-luxury);
+}
+
+.btn-gold::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -120%;
+  width: 60%;
+  height: 100%;
+  background: linear-gradient(
+    110deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.42) 50%,
+    transparent 100%
+  );
+  transform: skewX(-18deg);
+  transition: left 550ms var(--ease-luxury);
+  pointer-events: none;
+}
+
+.btn-gold:hover::before {
+  left: 150%;
+}
+
+.btn-gold:hover {
+  background-color: #D8B46C;
+  color: #10243A;
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px -6px rgba(198, 161, 91, 0.48);
+}
+
+.btn-gold:active {
+  transform: translateY(0);
+}
+
+/* Navy Button Hover Enhancement */
+.btn-navy {
+  position: relative;
+  overflow: hidden;
+  transition: background-color 240ms var(--ease-snappy),
+              color 240ms var(--ease-snappy),
+              transform 240ms var(--ease-luxury),
+              box-shadow 240ms var(--ease-luxury),
+              border-color 240ms var(--ease-snappy);
+}
+
+.btn-navy:hover {
+  background-color: #1E3148;
+  transform: translateY(-2px);
+  box-shadow: 0 10px 22px -6px rgba(16, 36, 58, 0.4);
+}
+
+.btn-navy:active {
+  transform: translateY(0);
+}
+
+/* Outline Navy -> Solid Navy Fill Hover */
+.btn-outline-navy {
+  transition: background-color 240ms var(--ease-snappy),
+              color 240ms var(--ease-snappy),
+              border-color 240ms var(--ease-snappy),
+              transform 240ms var(--ease-luxury),
+              box-shadow 240ms var(--ease-luxury);
+}
+
+.btn-outline-navy:hover {
+  background-color: #10243A;
+  color: #FFFFFF;
+  border-color: #10243A;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 18px -6px rgba(16, 36, 58, 0.35);
+}
+
+/* Outline White -> Gold Fill on Hero */
+.btn-hero-outline {
+  transition: background-color 240ms var(--ease-snappy),
+              color 240ms var(--ease-snappy),
+              border-color 240ms var(--ease-snappy),
+              transform 240ms var(--ease-luxury),
+              box-shadow 240ms var(--ease-luxury);
+}
+
+.btn-hero-outline:hover {
+  background-color: #FFEFD7;
+  color: #10243A;
+  border-color: #C6A15B;
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px -6px rgba(255, 239, 215, 0.3);
+}
+
+/* Interactive Stat & Info Cards */
+.hover-card-warm {
+  transition: transform 280ms var(--ease-luxury),
+              border-color 280ms var(--ease-snappy),
+              background-color 280ms var(--ease-snappy),
+              box-shadow 280ms var(--ease-luxury);
+}
+
+.hover-card-warm:hover {
+  transform: translateY(-4px);
+  border-color: #C6A15B;
+  background-color: #FFFAF2;
+  box-shadow: 0 12px 26px -10px rgba(16, 36, 58, 0.14);
+}
+
+.hover-card-warm:hover .card-icon {
+  transform: scale(1.14) rotate(-4deg);
+}
+
+.card-icon {
+  transition: transform 280ms var(--ease-luxury),
+              background-color 280ms var(--ease-snappy),
+              color 280ms var(--ease-snappy);
+}
+
+/* Room Cards */
+.room-card {
+  transition: transform 320ms var(--ease-luxury),
+              border-color 280ms var(--ease-snappy),
+              box-shadow 320ms var(--ease-luxury);
+}
+
+.room-card:hover {
+  transform: translateY(-6px);
+  border-color: #C6A15B;
+  box-shadow: 0 20px 38px -14px rgba(16, 36, 58, 0.2), 0 0 0 1px rgba(198, 161, 91, 0.35);
+}
+
+.room-card .room-img {
+  transition: transform 550ms var(--ease-luxury);
+}
+
+.room-card:hover .room-img {
+  transform: scale(1.06);
+}
+
+.room-card .amenity-pill {
+  transition: background-color 220ms var(--ease-snappy),
+              color 220ms var(--ease-snappy),
+              transform 220ms var(--ease-snappy);
+}
+
+.room-card:hover .amenity-pill {
+  background-color: #FFEFD7;
+  color: #271900;
+}
+
+/* Amenity Cards */
+.amenity-card {
+  transition: transform 300ms var(--ease-luxury),
+              border-color 260ms var(--ease-snappy),
+              background-color 260ms var(--ease-snappy),
+              box-shadow 300ms var(--ease-luxury);
+}
+
+.amenity-card:hover {
+  transform: translateY(-5px);
+  border-color: #C6A15B;
+  background-color: #FFFFFF;
+  box-shadow: 0 16px 32px -12px rgba(16, 36, 58, 0.14);
+}
+
+.amenity-card .amenity-badge {
+  transition: background-color 280ms var(--ease-snappy),
+              color 280ms var(--ease-snappy),
+              transform 320ms var(--ease-luxury);
+}
+
+.amenity-card:hover .amenity-badge {
+  background-color: #10243A;
+  color: #C6A15B;
+  transform: scale(1.08) rotate(3deg);
+}
+
+/* Gallery Cards */
+.gallery-card {
+  transition: transform 320ms var(--ease-luxury),
+              border-color 260ms var(--ease-snappy),
+              box-shadow 320ms var(--ease-luxury);
+}
+
+.gallery-card:hover {
+  transform: translateY(-5px);
+  border-color: #C6A15B;
+  box-shadow: 0 18px 34px -12px rgba(16, 36, 58, 0.22);
+}
+
+.gallery-card:hover .gallery-footer {
+  background-color: #FFFAF2;
+}
+
+.gallery-card:hover .gallery-zoom-icon {
+  transform: scale(1.2) rotate(12deg);
+  color: #10243A;
+}
+
+.gallery-zoom-icon {
+  transition: transform 280ms var(--ease-luxury), color 240ms var(--ease-snappy);
+}
+
+/* Location Cards */
+.location-card {
+  border-left: 3px solid transparent;
+  transition: transform 260ms var(--ease-luxury),
+              border-color 260ms var(--ease-snappy),
+              background-color 260ms var(--ease-snappy),
+              box-shadow 260ms var(--ease-luxury);
+}
+
+.location-card:hover {
+  transform: translateX(6px);
+  border-color: #E0E2E9;
+  border-left-color: #C6A15B;
+  background-color: #FFFAF2;
+  box-shadow: 0 8px 20px -10px rgba(16, 36, 58, 0.14);
+}
+
+/* Modal Backdrop & Panel Animations */
+.modal-backdrop {
+  opacity: 0;
+  transition: opacity 220ms var(--ease-snappy);
+}
+
+.modal-backdrop.is-open {
+  opacity: 1;
+}
+
+.modal-panel {
+  opacity: 0;
+  transform: translateY(16px) scale(0.97);
+  transition: opacity 260ms var(--ease-luxury), transform 260ms var(--ease-luxury);
+}
+
+.modal-backdrop.is-open .modal-panel {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+/* Review Star Pop */
+@keyframes starTwinkle {
+  0%, 100% {
+    transform: scale(1);
+    filter: drop-shadow(0 0 0 rgba(198, 161, 91, 0));
+  }
+  50% {
+    transform: scale(1.12);
+    filter: drop-shadow(0 0 10px rgba(198, 161, 91, 0.55));
+  }
+}
+
+.star-pulse:hover {
+  animation: starTwinkle 600ms var(--ease-luxury);
+}
+
+/* Floating Back to Top Button */
+#back-to-top {
+  opacity: 0;
+  transform: translateY(16px);
+  pointer-events: none;
+  transition: opacity 240ms var(--ease-snappy),
+              transform 240ms var(--ease-luxury),
+              background-color 220ms var(--ease-snappy),
+              color 220ms var(--ease-snappy);
+}
+
+#back-to-top.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+#back-to-top:hover {
+  background-color: #C6A15B;
+  color: #10243A;
+  transform: translateY(-3px);
+}
+
+/* Mobile Menu Animation */
+#mobile-menu {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 320ms var(--ease-luxury), opacity 240ms var(--ease-snappy);
+  opacity: 0;
+}
+
+#mobile-menu.is-open {
+  max-height: 420px;
+  opacity: 1;
+}
+
+/* Respect Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  .hero-bg-animate,
+  .hero-stagger,
+  .reveal,
+  .btn-gold::before,
+  .star-pulse:hover {
+    animation: none !important;
+    transition: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
